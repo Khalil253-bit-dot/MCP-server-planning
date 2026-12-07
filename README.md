@@ -13,18 +13,13 @@ My chosen API is Frankfurter. It covers more than 200 currencies, needs no API k
 newBudget - takes totalAmount (float), targetCurrency (str), and baseCurrency (str)
   This function will return a string confirmation with budget ID, base amount, converted amount, and the rate used
 
+
 @mcp.tool()
 async def new_budget(
     total_amount: Annotated[float Field(gt=0, description="Total trip budget in the base (home) currency")],
     target_currency: CurrencyCode,
     base_currency: Annotated[str | None, Field(pattern=r"^[A-Z]{3}$", description="Home currency code. Leave out to use the service default")] = None,
 ) -> str:
-
-"""Create a travel budget and convert it to the destination currency at today's rate.
-
-    Use this once per trip, before any expenses are logged.
-    """
-
     if base_currency == target_currency:
         raise ToolError(f"base_currency and target_currency are both {target_currency}. Pick a different target currency.")
     currencies = await call_api("GET", "/currencies")
