@@ -13,8 +13,9 @@ My chosen API is Frankfurter. It covers more than 200 currencies, needs no API k
 newBudget - takes totalAmount (float), targetCurrency (str), and baseCurrency (str)
   This function will return a string confirmation with budget ID, base amount, converted amount, and the rate used
 
-
+```python
 @mcp.tool()
+
 async def new_budget(
     total_amount: Annotated[float Field(gt=0, description="Total trip budget in the base (home) currency")],
     target_currency: CurrencyCode,
@@ -35,6 +36,7 @@ async def new_budget(
         f"{data['exchanged_amount']:.2f} {data['target_currency']} at rate {data['rate']} "
         f"(rate date {data['rate_date']})."
     )
+```
 
 getBudget - takes budgetID (int)
   This returns a string of the remaining budget and an expense list
