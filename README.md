@@ -9,7 +9,7 @@ My chosen API is Frankfurter. It covers more than 200 currencies, needs no API k
 ## B. MCP capabilities
 
 ### Tools
-@tool
+
 newBudget - takes totalAmount (float), targetCurrency (str), and baseCurrency (str)
   This function will return a string confirmation with budget ID, base amount, converted amount, and the rate used
 
@@ -24,6 +24,39 @@ editLineItem - takes budgetID (int), itemId (int), description (str), and amount
 
 removeLineItem - takes budgetId (int), and itemID (int)
   Returns what was removed and the refreshed balance.
+
+### Resources
+
+currencies://supported and budgets:// all are some examples of read-only capabilities in the API. They will map to GET /currencies and GET /budgets and will not need to modify anything to return output.
+
+### Prompts
+
+planTripBudget - Walks the model through gathering the three values for new_budget before calling it.
+
+logExpense - Helps the model pull a clean description and numeric amount out of casual text, then calls new_line_item.
+
+budgetCheckin - Tells the model to read budget://{budget_id} and give a short status: spent, remaining, and whether you are over budget.
+
+# C. Interaction Data Flow
+
+My MCP server will make asynchronous http calls to the Flask API, which will then call Frankfurter. The server will be stateless because every tool will take its inputs as parameters, and they will use no module-level variables. I can also include a stateless_http = true statement so that transport sessions aren't tracked. The SDK will parse and validate JSON against expected values and field constraints. This will catch things like missing fields or negative values. I will have separate functionality in the tools themselves that throw a tool error when it detects things like the base currency not being a valid currency code. The downstream REST API will validate the inputs again for added security.
+
+# D. Prompt Context and Parameter Extraction
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
