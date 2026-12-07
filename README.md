@@ -8,4 +8,25 @@ My chosen API is Frankfurter. It covers more than 200 currencies, needs no API k
 
 ## B. MCP capabilities
 
-### example
+### Tools
+@tool
+newBudget - takes totalAmount (float), targetCurrency (str), and baseCurrency (str)
+  This function will return a string confirmation with budget ID, base amount, converted amount, and the rate used
+
+getBudget - takes budgetID (int)
+  This returns a string of the remaining budget and an expense list
+
+newLineItem - takes budgetID (int), description (str), and amount (float)
+  Returns expense ID, new remaining balance, and a warning if you are over budget
+
+editLineItem - takes budgetID (int), itemId (int), description (str), and amount (float)
+  This returns an updated expense and a new remaining balance
+
+removeLineItem - takes budgetId (int), and itemID (int)
+  Returns what was removed and the refreshed balance.
+
+
+
+
+
+
