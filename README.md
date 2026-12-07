@@ -7,3 +7,5 @@ While completing this assignment, I realized that my newLineItem should have bee
 My chosen API is Frankfurter. It covers more than 200 currencies, needs no API key, and returns plain JSON. The MCP server does not call Frankfurter directly. It talks to my Flask Travel Budget API, which calls Frankfurter and adds the budget and expense storage on top. So the chain is: AI model, MCP server, my REST API, Frankfurter. An AI is ideal for this because the functions will be small and clearly defined, which makes them easy for an AI model to choose between. Exchange rates also change daily, so an AI model would be useful for fetching the live data. The server is kept stateless because all the information needed to satisfy a request will be in the request itself, so it doesn't need to hold elements in memory.
 
 ## B. MCP capabilities
+
+### example
