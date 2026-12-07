@@ -13,6 +13,34 @@ My chosen API is Frankfurter. It covers more than 200 currencies, needs no API k
 newBudget - takes totalAmount (float), targetCurrency (str), and baseCurrency (str)
   This function will return a string confirmation with budget ID, base amount, converted amount, and the rate used
 
+@mcp.tool()
+async def new_budget(
+    total_amount: Annotated[float Field(gt=0, description="Total trip budget in the base (home) currency")],
+    target_currency: CurrencyCode,
+    base_currency: Annotated[str | None, Field(pattern=r"^[A-Z]{3}$", description="Home currency code. Leave out to use the service default")] = None,
+) -> str:
+
+"""Create a travel budget and convert it to the destination currency at today's rate.
+
+    Use this once per trip, before any expenses are logged.
+    """
+
+    if base_currency == target_currency:
+        raise ToolError(f"base_currency and target_currency are both {target_currency}. Pick a different target currency.")
+    currencies = await call_api("GET", "/currencies")
+    codes = {c["code"] for c in currencies}
+    if target_currency not in codes:
+        raise ToolError(f"{target_currency} is not a supported currency. Read currencies://supported for valid codes.")
+    payload = {"total_amount": round(total_amount, 2), "target_currency": target_currency}
+    if base_currency:
+        payload["base_currency"] = base_currency
+    data = await call_api("POST", "/budgets", json=payload)
+    return (
+        f"Budget #{data['id']} created: {data['base_amount']:.2f} {data['base_currency']} = "
+        f"{data['exchanged_amount']:.2f} {data['target_currency']} at rate {data['rate']} "
+        f"(rate date {data['rate_date']})."
+    )
+
 getBudget - takes budgetID (int)
   This returns a string of the remaining budget and an expense list
 
@@ -27,7 +55,7 @@ removeLineItem - takes budgetId (int), and itemID (int)
 
 ### Resources
 
-currencies://supported and budgets:// all are some examples of read-only capabilities in the API. They will map to GET /currencies and GET /budgets and will not need to modify anything to return output.
+currencies://supported and budgets:// all are some examples of read-only capabilities in the API. They will map to GET /currencies and GET /budgets and will not need to modify anything to return output. I will use streamable http as the transport.
 
 ### Prompts
 
@@ -43,7 +71,7 @@ My MCP server will make asynchronous http calls to the Flask API, which will the
 
 # D. Prompt Context and Parameter Extraction
 
-
+Each prompt tells the model what the tool needs, what format each value takes, and what to do when something is missing.
 
 
 
